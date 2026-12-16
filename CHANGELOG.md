@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The README shows real OpenCode screenshots (READ, MODIFY, SEND and the missing-comment warning) instead of drawn illustrations.
+
 ## 1.0.1 · 2026-12-16
 
 - The missing-comment warning now appears only for OpenCode's `shell` tool. Other tools with a `command` still get a banner when their command carries the comments.

@@ -6,20 +6,26 @@
 
 [Quick start](#quick-start) · [GitHub README](https://github.com/Kellphy/opencode-approval-context/blob/v1.0.1/README.md "Open the v1.0.1 README online from a downloaded archive")
 
-![Terminal illustration: a blue RUN banner suggests Once for npm test. It says “Runs the test suite” and “Checks the parser fix” above OpenCode’s permission prompt.](assets/approval.svg)
+![Screenshot of OpenCode in a terminal: above the “Permission required” box for winget --version, a blue banner reads “▶ [READ] [Once]”, “▶ [What] Shows the installed winget version.” and “▶ [Why] Read-only check that winget is available.”](assets/screenshot-read.png)
 
-*Illustration with a shortened preview.* The agent supplies the blue lines as command comments:
+*Real screenshot, OpenCode 2.5.1.* The agent supplies the blue lines as comments at the end of the command:
 
 ```sh
-npm test
-# [RUN] [Once]
-# [What] Runs the test suite.
-# [Why] Checks the parser fix.
+winget --version
+# [READ] [Once]
+# [What] Shows the installed winget version.
+# [Why] Read-only check that winget is available.
 ```
 
-**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment. Consider Reject and ask why.”
+**Without those comments**, the same command gets a red warning: “This command has no explanation comment. Consider Reject and ask why.”
 
-![Terminal illustration: the missing-comment warning replaces the blue lines. The command is still visible.](assets/warning.svg)
+![Screenshot: for winget --version without comment lines, a red line reads “This command has no explanation comment. Consider Reject and ask why.” above the “Permission required” box.](assets/screenshot-warning.png)
+
+Each label has its own colour, so riskier requests stand out:
+
+![Screenshot: a yellow banner “▶ [MODIFY] [Once]”, “▶ [What] Discards the unsaved line in notes.txt.”, “▶ [Why] Brings the draft back to its last saved version.” above the permission box for git restore notes.txt.](assets/screenshot-modify.png)
+
+![Screenshot: a red banner “▶ [SEND] [Once]”, “▶ [What] Sends one HEAD request to example.com.”, “▶ [Why] Checks that the site is reachable.” above the permission box for curl.exe -sI https://example.com.](assets/screenshot-send.png)
 
 ## Quick start
 
