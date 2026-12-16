@@ -13,7 +13,10 @@ export default Plugin.define({
     return context.ui.slot({
       prepend: "session.composer.top",
       render: props => {
-        const banner = createMemo(() => bannerFor(pendingCommand(props.sessionID, context.data.session), config))
+        const banner = createMemo(() => {
+          const link = pendingCommand(props.sessionID, context.data.session)
+          return bannerFor(link?.command, config, link?.tool)
+        })
         return <ApprovalBanner banner={banner()} />
       },
     })

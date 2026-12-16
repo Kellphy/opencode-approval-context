@@ -42,6 +42,6 @@ This shows `[READ] [advice missing]`. A recognized label is enough to show a ban
 git diff --stat
 ```
 
-This shows `⚠ This command has no explanation comment.` by default. The plugin doesn't reuse the previous explanation.
+This shows `⚠ This command has no explanation comment. Consider Reject and ask why.` by default. The plugin doesn't reuse the previous explanation.
 
 [Configure the parser and colors](../docs/configuration.md) · [Quick start](../README.md#quick-start)

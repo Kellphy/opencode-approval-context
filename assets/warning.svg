@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="218" viewBox="0 0 840 218" role="img" aria-labelledby="title description">
   <title id="title">Missing context in OpenCode</title>
-  <desc id="description">Illustration of the same request without comments. ⚠ This command has no explanation comment. The preview still shows npm test.</desc>
+  <desc id="description">Illustration of the same request without comments. ⚠ This command has no explanation comment. Consider Reject and ask why. The preview still shows npm test.</desc>
   <defs>
     <linearGradient id="surface" x2="0" y2="1">
       <stop stop-color="#171e2d"/>

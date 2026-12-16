@@ -16,6 +16,16 @@ On Windows, paste the path into File Explorer. On macOS, use Finder → Go → G
 
 Get [v1.0.0 from GitHub](https://github.com/Kellphy/opencode-approval-context/releases/tag/v1.0.0) and choose **Source code (zip)**. The smaller `opencode-approval-context-1.0.0.tgz` also works. Both archives include the plugin, illustrations, guides and examples. If your archive viewer can't follow local links, [read the v1.0.0 README on GitHub](https://github.com/Kellphy/opencode-approval-context/blob/v1.0.0/README.md).
 
+**Check the download before extracting it.** The `.tgz` is the file you can verify; GitHub generates the source ZIP on demand and publishes no checksum for it. Compare the tarball's SHA-256 with the release:
+
+| Platform | Command |
+| --- | --- |
+| Windows (PowerShell) | `(Get-FileHash .\opencode-approval-context-1.0.0.tgz -Algorithm SHA256).Hash` |
+| macOS | `shasum -a 256 opencode-approval-context-1.0.0.tgz` |
+| Linux | `sha256sum opencode-approval-context-1.0.0.tgz` |
+
+For v1.0.0 the result must be `287020e9256d0fc324ab8ca632e55fb71dbaffc21e8f9b143e757ee50864c622` (case doesn't matter). For other versions, compare with the `sha256:` digest GitHub lists for the asset (`gh release view <tag> --repo Kellphy/opencode-approval-context --json assets`). Releases after v1.0.0 also carry signed build provenance; with the [GitHub CLI](https://cli.github.com/) run `gh attestation verify <file> --repo Kellphy/opencode-approval-context`. Don't install a file that fails either check.
+
 Extract the archive. Inside the configuration directory, create `local` and move the extracted **folder containing `package.json`** into it. Rename that folder `approval-context`. Check the nesting:
 
 ```text

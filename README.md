@@ -17,7 +17,7 @@ npm test
 # [Why] Checks the parser fix.
 ```
 
-**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment.”
+**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment. Consider Reject and ask why.”
 
 ![Terminal illustration: the missing-comment warning replaces the blue lines. The command is still visible.](assets/warning.svg)
 
@@ -25,7 +25,7 @@ npm test
 
 ### 1. Load the plugin
 
-Download the [v1.0.0 source ZIP](https://github.com/Kellphy/opencode-approval-context/archive/refs/tags/v1.0.0.zip). Extract it and move the folder containing `package.json` to `~/.config/opencode/local/approval-context`.
+Download the [v1.0.0 source ZIP](https://github.com/Kellphy/opencode-approval-context/archive/refs/tags/v1.0.0.zip). Extract it and move the folder containing `package.json` to `~/.config/opencode/local/approval-context`. To verify the download first, take the release's `.tgz` instead and [check its SHA-256](docs/installation.md#1-load-the-local-package).
 
 In `~/.config/opencode/cli.json`, add the path to `plugins`, or use this for a new file:
 

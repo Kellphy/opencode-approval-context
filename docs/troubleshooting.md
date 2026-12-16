@@ -10,12 +10,13 @@ In `autoaccept` mode, OpenCode v2.5.1 filters non-required requests out of the p
 
 - **Several requests pending?** The plugin hides the banner until one remains, including requests from descendant sessions when viewing the root. Check the [queue rules](architecture.md).
 - **No linked command?** File edits, forms and other requests without a string `command` on the exact source tool get no banner or warning. A missing source message also keeps the banner hidden.
+- **Not a shell command?** Another tool with a string `command` shows a banner only when its command carries a recognized header. The missing-comment warning is reserved for OpenCode's `shell` tool.
 - **Single shell request?** Check the [installation tree](installation.md). `./local/approval-context/package.json` must be reachable relative to your global `cli.json`. Look for an extra archive directory, an incorrect config home or an entry pointing straight at `src/tui.tsx`. Check for duplicate entries and plugin disable rules.
 - **Only unlabelled requests are blank?** Check whether `warnOnMissing` is `false`.
 
-## “This command has no explanation comment.”
+## “This command has no explanation comment. Consider Reject and ask why.”
 
-The plugin found the command but no recognized label. Check the submitted **command string** for a trailing `# [READ] [Once]` or another known header. An explanation written only in chat won't appear. Compare the command with [these examples](../examples/commands.md). Make sure your agent is using a shell that supports `#` comments.
+The plugin found a shell command but no recognized label. Check the submitted **command string** for a trailing `# [READ] [Once]` or another known header. An explanation written only in chat won't appear. Compare the command with [these examples](../examples/commands.md). Make sure your agent is using a shell that supports `#` comments.
 
 ## Advice or colors look wrong
 
