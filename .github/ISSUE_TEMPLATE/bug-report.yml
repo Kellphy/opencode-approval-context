@@ -1,0 +1,28 @@
+name: Bug report
+description: Show where the banner or setup differs from what you expected.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Replace private paths, prompts and credentials with fictional values. For sensitive reports, follow the [security policy](https://github.com/Kellphy/opencode-approval-context/security/policy).
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include plugin version, OpenCode version, OS and shell.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include a sanitized command with its comments, any custom options and how many permissions were pending.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you see, and what did you expect?
+      description: Mention whether the native permission prompt appeared.
+    validations:
+      required: true

@@ -1,0 +1,9 @@
+node_modules/
+*.tsbuildinfo
+*.tgz
+.superpowers/
+docs/superpowers/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.serena/

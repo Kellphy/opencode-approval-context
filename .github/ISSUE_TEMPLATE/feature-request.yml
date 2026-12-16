@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a way to make approval context clearer.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What decision is difficult today?
+      description: Describe the situation and what information you need before deciding.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What would you like to see?
+      description: A short example with fictional commands or paths helps us picture it.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried so far?
