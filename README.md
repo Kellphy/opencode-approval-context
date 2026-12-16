@@ -17,7 +17,7 @@ npm test
 # [Why] Checks the parser fix.
 ```
 
-**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment. Consider Reject and ask why.”
+**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment. Consider Reject and ask why.” (v1.0.0 shows only the first sentence; the hint arrives with the next release.)
 
 ![Terminal illustration: the missing-comment warning replaces the blue lines. The command is still visible.](assets/warning.svg)
 
