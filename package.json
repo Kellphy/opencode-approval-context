@@ -1,6 +1,6 @@
 {
   "name": "opencode-approval-context",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Show what a shell command does and why it is needed in OpenCode approval prompts.",
   "license": "MIT",
   "repository": {

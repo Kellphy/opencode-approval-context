@@ -2,9 +2,9 @@
 
 **Know before you approve.** See what a command does and why the agent needs it, right above the OpenCode V2 terminal prompt.
 
-[![Version 1.0.0](assets/version.svg)](CHANGELOG.md) [![MIT license](assets/license.svg)](LICENSE)
+[![Version 1.0.1](assets/version.svg)](CHANGELOG.md) [![MIT license](assets/license.svg)](LICENSE)
 
-[Quick start](#quick-start) · [GitHub README](https://github.com/Kellphy/opencode-approval-context/blob/v1.0.0/README.md "Open the v1.0.0 README online from a downloaded archive")
+[Quick start](#quick-start) · [GitHub README](https://github.com/Kellphy/opencode-approval-context/blob/v1.0.1/README.md "Open the v1.0.1 README online from a downloaded archive")
 
 ![Terminal illustration: a blue RUN banner suggests Once for npm test. It says “Runs the test suite” and “Checks the parser fix” above OpenCode’s permission prompt.](assets/approval.svg)
 
@@ -17,7 +17,7 @@ npm test
 # [Why] Checks the parser fix.
 ```
 
-**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment. Consider Reject and ask why.” (v1.0.0 shows only the first sentence; the hint arrives with the next release.)
+**Without those comments**, `npm test` gets a red warning: “This command has no explanation comment. Consider Reject and ask why.”
 
 ![Terminal illustration: the missing-comment warning replaces the blue lines. The command is still visible.](assets/warning.svg)
 
@@ -25,7 +25,7 @@ npm test
 
 ### 1. Load the plugin
 
-Download the [v1.0.0 source ZIP](https://github.com/Kellphy/opencode-approval-context/archive/refs/tags/v1.0.0.zip). Extract it and move the folder containing `package.json` to `~/.config/opencode/local/approval-context`. To verify the download first, take the release's `.tgz` instead and [check its SHA-256](docs/installation.md#1-load-the-local-package).
+Download the [v1.0.1 source ZIP](https://github.com/Kellphy/opencode-approval-context/archive/refs/tags/v1.0.1.zip). Extract it and move the folder containing `package.json` to `~/.config/opencode/local/approval-context`. To verify the download first, take the release's `.tgz` instead and [check its SHA-256](docs/installation.md#1-load-the-local-package).
 
 In `~/.config/opencode/cli.json`, add the path to `plugins`, or use this for a new file:
 
