@@ -5,17 +5,18 @@ import { linkedCommand, pendingCommand } from "../src/integration/permissions.ts
 import { bannerFor } from "../src/ui/colors.ts"
 
 const request = { sessionID: "child", source: { type: "tool", messageID: "message", id: "second" } }
+// Real OpenCode 2.5.1 tool parts carry the tool's name in `name` (SessionMessageAssistantTool).
 const message = {
   type: "assistant",
   content: [
-    { type: "tool", id: "first", tool: "shell", state: { input: { command: "npm test" } } },
-    { type: "tool", id: "second", tool: "custom", state: { input: { command: "git status" } } },
+    { type: "tool", id: "first", name: "shell", state: { input: { command: "npm test" } } },
+    { type: "tool", id: "second", name: "custom", state: { input: { command: "git status" } } },
   ],
 }
 const lookup = (session: string, id: string) => session === "child" && id === "message" ? message : undefined
 
 test("uses the exact session, message and second tool even for a custom tool", () => {
-  assert.equal(linkedCommand(request, lookup), 'git status')
+  assert.deepEqual(linkedCommand(request, lookup), { command: "git status", tool: "custom" })
 })
 
 test("does not fall back to a neighboring tool or a missing source", () => {
@@ -44,17 +45,17 @@ function sessions(pending: Record<string, unknown[]>) {
 test("shows a lone root command when the family includes the root", () => {
   const session = sessions({ root: [{ ...request, sessionID: "root" }] })
   session.message.get = (id, messageID) => id === "root" && messageID === "message" ? message : undefined
-  assert.equal(pendingCommand("root", session), "git status")
+  assert.equal(pendingCommand("root", session)?.command, "git status")
 })
 
 test("the root shows a lone descendant's command and clears it after approval", () => {
-  assert.equal(pendingCommand("root", sessions({ child: [request] })), "git status")
+  assert.equal(pendingCommand("root", sessions({ child: [request] }))?.command, "git status")
   assert.equal(pendingCommand("root", sessions({})), undefined)
 })
 
 test("a child only considers its own requests", () => {
   const session = sessions({ root: [{}], child: [request] })
-  assert.equal(pendingCommand("child", session), "git status")
+  assert.equal(pendingCommand("child", session)?.command, "git status")
   assert.equal(pendingCommand("sibling", session), undefined)
 })
 
@@ -71,6 +72,21 @@ test("warns only for a linked command missing context, unless disabled", () => {
   assert.equal(bannerFor('id', config)?.color, '#f7768e')
   assert.match(bannerFor("id", config)!.lines.join(""), /no explanation/i)
   assert.equal(bannerFor("id", readConfig({ warnOnMissing: false })), undefined)
+})
+
+test("warns about a missing explanation only for the shell tool", () => {
+  assert.match(bannerFor("id", config, "shell")!.lines.join(""), /no explanation/i)
+  assert.equal(bannerFor("id", config, "custom"), undefined)
+})
+
+test("still explains a non-shell tool's command when it carries the comments", () => {
+  assert.deepEqual(bannerFor("id\n# [READ] [Once]", config, "custom"), {
+    color: "#7aa2f7", lines: ["▶ [READ] [Once]"],
+  })
+})
+
+test("the warning suggests rejecting and asking why", () => {
+  assert.match(bannerFor("id", config)!.lines.join(""), /Consider Reject and ask why\./)
 })
 
 test("keeps partial explanations visible without inventing advice or a reason", () => {
@@ -90,6 +106,13 @@ test("renders plain text without terminal controls on either explanation line", 
   assert.doesNotMatch(lines.join(""), /[\x7f-\x9f]/)
   assert.match(lines[1], /\[What\] Shows.*identity/)
   assert.match(lines[2], /\[Why\] Check.*user/)
+})
+
+test("replaces invisible format characters such as zero-width spaces", () => {
+  const command = "id\n# [READ] [Once]\n# Shows\u200b identity\u2060\n# Check\ufeff user\u00ad"
+  const { lines } = bannerFor(command, config)!
+  assert.doesNotMatch(lines.join(""), /\p{Cf}/u)
+  assert.match(lines[1], /\[What\] Shows.*identity/)
 })
 
 test("bounds each displayed line independently, including long configured labels", () => {

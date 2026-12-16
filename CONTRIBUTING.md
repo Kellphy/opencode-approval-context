@@ -24,4 +24,4 @@ npm pack --dry-run
 
 ## Maintainer release process
 
-Update the version in the manifest and lockfile, the changelog, the README badge and its [SVG](assets/version.svg), and versioned links. Review the package listing and wait for CI to pass on the intended commit. Push a matching `v` tag (for example, `v1.0.0`). [The release workflow](.github/workflows/release.yml) reruns CI on the tag, checks the version and attaches the package tarball to a GitHub release. Distribution is through GitHub; the workflow doesn't publish to npm.
+Update the version in the manifest and lockfile, the changelog, the README badge and its [SVG](assets/version.svg), and versioned links. Review the package listing and wait for CI to pass on the intended commit. Push a matching `v` tag (for example, `v1.0.0`). [The release workflow](.github/workflows/release.yml) reruns CI on the tag, checks the version, signs build provenance for the package tarball and attaches it to a GitHub release. Distribution is through GitHub; the workflow doesn't publish to npm.

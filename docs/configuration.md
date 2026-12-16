@@ -32,7 +32,7 @@ This changes the `RUN` color, adds `DEPLOY` and hides missing-comment warnings. 
 | `DELETE`, `INSTALL`, `SEND` | Red `#f7768e` |
 
 - **`labels`** merges into these defaults. Names use uppercase `A`–`Z` only. Colors take `#` and six hexadecimal digits. Invalid entries are ignored; a bad override keeps the original color.
-- **`warnOnMissing`** defaults to `true`. Only the boolean `false` hides the red warning for a linked command without a recognized header. The warning color is fixed at `#f7768e`.
+- **`warnOnMissing`** defaults to `true`. Only the boolean `false` hides the red warning for a linked command without a recognized header. The warning only appears for OpenCode's `shell` tool; other tools with a `command` get a banner only when the comments are present. The warning color is fixed at `#f7768e`.
 
 ## Comment format
 

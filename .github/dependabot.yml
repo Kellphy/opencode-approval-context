@@ -4,12 +4,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    groups:
-      terminal:
-        patterns:
-          - "@opencode/*"
-          - "@opentui/*"
-          - solid-js
+    # OpenCode loads the plugin with its own OpenCode and OpenTUI packages. These dev copies must match the targeted
+    # OpenCode release (2.5.1), so bump them together by hand when targeting a new release, never one by one.
+    ignore:
+      - dependency-name: "@opencode/*"
+      - dependency-name: "@opentui/*"
+      - dependency-name: solid-js
+      # Keep the Node types on 24, the oldest Node CI tests; newer majors clash with OpenTUI's own type files.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
